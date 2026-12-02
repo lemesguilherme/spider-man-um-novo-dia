@@ -188,10 +188,9 @@ const ACT_2 = 5;
 const TL_DURATION = ACT_1 + ACT_2;
 const SCROLL_PER_UNIT = 40;
 
-/* O ato 1 do retrato é mais curto que o do desktop: ele tem só a sequência de
-   frames (a troca de sinopse é a etapa C) e o conjunto leve tem metade dos
-   quadros, então esticá-lo até 10u faria cada quadro segurar tempo demais.
-   7u dão ~79px de rolagem por quadro, quase o mesmo do desktop. */
+/* O ato 1 do retrato é mais curto que o do desktop porque o conjunto leve
+   tem metade dos quadros (30 vs. 59); esticá-lo até 10u faria cada quadro
+   segurar tempo demais. 7u mantêm o ritmo próximo ao do desktop. */
 const ACT_1_PORTRAIT = 7;
 
 /* Quanto tempo cada letra leva para sumir/aparecer... */
@@ -388,7 +387,7 @@ const player = (() => {
 
     video.loop = false;
     video.muted = false;
-    video.currentTime = 0;      // volta do início, como pedido
+    video.currentTime = 0;      // reinicia o trailer do início ao sair da prévia
     video.play().catch(() => {});
 
     gsap.to(overlay, { opacity: 0, duration: .4, overwrite: true });
@@ -795,7 +794,7 @@ function buildCast() {
      simplesmente não existiria. */
   castTl.to({}, { duration: CAST_DURATION }, 0);
 
-  /* Um respiro no começo e no fim, e as quatro trocas distribuídas no meio */
+  /* Um respiro no começo e no fim, e as cinco trocas entre os seis integrantes distribuídas no meio */
   const HOLD  = CAST_DURATION * 0.10;
   const step  = (CAST_DURATION - HOLD * 2) / (STOPS - 1);
   const TRANS = step * 0.55;            // o resto de cada trecho é pausa
@@ -930,28 +929,6 @@ if (document.fonts && document.fonts.ready) {
     ScrollTrigger.refresh();
   });
 }
-
-/* Só refaz o split quando a LARGURA muda: no mobile, a barra de endereço
-   entrando e saindo altera a altura o tempo todo e não deve rebuildar nada.
-   A altura da foto, essa sim, precisa ser reescrita em qualquer resize. */
-let lastWidth = window.innerWidth;
-let resizeTimer;
-
-// window.addEventListener("resize", () => {
-//   resizeCanvas();
-//   castMedia.style.setProperty("--media-h", castMedia.clientHeight + "px");
-
-//   if (window.innerWidth === lastWidth) return;
-//   lastWidth = window.innerWidth;
-
-//   clearTimeout(resizeTimer);
-//   resizeTimer = setTimeout(() => {
-//     buildTimeline();
-//     buildCast();
-//     ScrollTrigger.refresh();
-//   }, 250);
-// });
-
 
 /* ==========================================================================
    6 — NAVEGAÇÃO

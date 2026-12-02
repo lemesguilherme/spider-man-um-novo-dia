@@ -49,27 +49,6 @@ body {
 
 
 /* ==========================================================================
-   SCROLLSMOOTHER
-   O plugin cria estes estilos em JS, mas declará-los aqui evita o salto
-   visual entre o primeiro paint e a inicialização do GSAP.
-   ========================================================================== */
-/* #smooth-wrapper {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-}
-
-#smooth-content {
-  width: 100%;
-  overflow: visible;
-  will-change: transform;
-} */
-
-
-/* ==========================================================================
    SEÇÃO 1 — HERO
    ========================================================================== */
 .hero {
@@ -1022,10 +1001,9 @@ body {
   }
 
   /* A proporção da foto é escolhida, não herdada do espaço que sobra.
-     As stills são deitadas (1443x857). Num slot de 358x536 — que é o que
-     sobrava — o recorte "cover" descarta 60% da largura e um primeiro plano
-     como o do Ned vira um fragmento de rosto. A 5/6 sobram 49% da original,
-     que é a proporção do rascunho aprovado.
+     As stills são deitadas (1443x857). Num slot de 358x536 o recorte "cover"
+     descarta 60% da largura e primeiros planos ficam cortados. Em 5/6 preserva
+     quase metade da largura original mantendo um enquadramento equilibrado.
 
      flex: 0 1 auto deixa a foto encolher em aparelho baixo em vez de estourar
      a tela, e o justify-content do .cast reparte a folga em cima e embaixo. */

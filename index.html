@@ -111,8 +111,12 @@
             </defs>
           </svg>
 
-          <!-- Div clipada pelo shape. O plano de fundo agora é a sequência de frames
-         desenhada no <canvas>, controlada pela rolagem. -->
+          <!--
+            Máscara do trailer. Nasce no centro com 0x0 e cresce até cobrir a
+            viewport. O .reveal__frame interno mantém o tamanho final desde o
+            início para revelar o vídeo sem distorção. O player fica dentro do
+            frame para que o modo tela cheia leve vídeo e controles juntos.
+          -->
           <div class="reveal" id="trailer">
             <div class="reveal__frame">
               <!--
@@ -272,16 +276,10 @@
               </div>
             </div>
           </div>
+          <!-- Div clipada pelo shape. O plano de fundo é a sequência de frames
+               desenhada no <canvas>, controlada pela rolagem. -->
           <div class="stage">
             <canvas class="stage__canvas" aria-hidden="true"></canvas>
-
-            <!--
-        Máscara do trailer. Nasce no centro com 0x0 e cresce até cobrir o
-        .stage. O .reveal__frame por dentro já tem o tamanho final desde o
-        começo, então a div não "estica" o vídeo: só o revela.
-        O player fica aqui dentro para que o botão de tela cheia leve o
-        vídeo e os controles juntos.
-      -->
 
             <div class="movie">
               <img
